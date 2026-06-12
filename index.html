@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluciones Tecnológicas DNV | Agencia de Automatización</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['Courier New', 'monospace'],
+                    },
+                    colors: {
+                        dnv: {
+                            bg: '#050505',
+                            card: '#0a0a0a',
+                            border: '#1f2937',
+                            primary: '#3b82f6', // Azul vibrante
+                            accent: '#8b5cf6', // Morado tech
+                            neon: '#06b6d4' // Cyan
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #050505; color: #f3f4f6; overflow-x: hidden; }
+        .fade-in-up { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+        
+        /* Glassmorphism */
+        .glass-panel { background: rgba(10, 10, 10, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        
+        /* Botones Glowing */
+        .btn-glow-primary { position: relative; }
+        .btn-glow-primary::before { content: ''; position: absolute; inset: -2px; background: linear-gradient(45deg, #3b82f6, #8b5cf6, #06b6d4); z-index: -1; filter: blur(10px); opacity: 0.7; transition: opacity 0.3s; border-radius: inherit; }
+        .btn-glow-primary:hover::before { opacity: 1; filter: blur(15px); }
+
+        /* Mockups & UI Elements */
+        .mockup-phone { border: 8px solid #1f2937; border-radius: 2.5rem; position: relative; background: #0b141a; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .mockup-phone::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 40%; height: 20px; background: #1f2937; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; z-index: 10; }
+        
+        /* Chat Simulator */
+        .chat-bubble { max-width: 85%; padding: 10px 14px; border-radius: 12px; margin-bottom: 10px; font-size: 0.85rem; opacity: 0; transform: translateY(10px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); line-height: 1.4; font-weight: 500; }
+        .chat-client { background: #202c33; color: #fff; align-self: flex-end; border-bottom-right-radius: 0; border: 1px solid #374151; }
+        .chat-bot { background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #fff; align-self: flex-start; border-bottom-left-radius: 0; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2); }
+        .show-bubble { opacity: 1; transform: translateY(0); }
+        .typing-indicator span { display: inline-block; width: 4px; height: 4px; background-color: #d1d5db; border-radius: 50%; margin: 0 2px; animation: bounce 1.4s infinite ease-in-out both; }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        /* Dashboard & ERP Simulator */
+        .flash-update { animation: flashG 0.6s ease-out; }
+        @keyframes flashG { 0% { background-color: rgba(16, 185, 129, 0.4); transform: scale(1.05); } 100% { background-color: transparent; transform: scale(1); } }
+        
+        /* Simulador Kanban */
+        .kanban-card { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .kanban-enter { animation: dropIn 0.5s forwards; }
+        @keyframes dropIn { from { opacity: 0; transform: translateY(-20px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        
+        /* Grid Background */
+        .bg-grid { background-size: 40px 40px; background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px); }
+        
+        /* Tabs */
+        .tab-btn.active { background: linear-gradient(to right, #3b82f6, #8b5cf6); border-color: transparent; color: white; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
+        .sim-content { display: none; animation: fadeInSim 0.4s ease-out; }
+        .sim-content.active { display: block; }
+        @keyframes fadeInSim { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Thermal Receipt */
+        .receipt-paper { background: #fff; color: #000; font-family: 'Courier New', Courier, monospace; box-shadow: 0 10px 25px rgba(0,0,0,0.5); position: relative; }
+        .receipt-paper::after { content: ""; position: absolute; bottom: -10px; left: 0; width: 100%; height: 10px; background: radial-gradient(circle, transparent, transparent 50%, #fff 50%, #fff 100%) 0 0 / 10px 10px; }
+    </style>
+</head>
+<body class="bg-grid relative">
+
+    <!-- Ambient Background Blobs -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-dnv-primary/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-dnv-accent/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-dnv-neon/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="fixed w-full glass-panel z-50 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-dnv-primary to-dnv-accent flex items-center justify-center text-white shadow-lg shadow-dnv-primary/30">
+                    <i class="ph-bold ph-code text-xl"></i>
+                </div>
+                <div class="font-display font-black text-2xl tracking-tighter text-white">
+                    DNV<span class="text-dnv-primary">.</span>
+                </div>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+                <a href="#servicios" class="hover:text-white transition">Soluciones</a>
+                <a href="#laboratorio" class="hover:text-white transition">Laboratorio IA</a>
+                <a href="#planes" class="hover:text-white transition">Planes</a>
+            </div>
+            <a href="https://wa.me/573132602527?text=Hola%20DNV,%20quiero%20digitalizar%20mi%20negocio" target="_blank" class="px-6 py-2.5 bg-white text-black text-sm font-bold rounded-full hover:scale-105 transition-transform flex items-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                <i class="ph-bold ph-rocket-launch"></i> Empezar
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-40 pb-20 px-4">
+        <div class="max-w-5xl mx-auto text-center fade-in-up">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-dnv-neon text-xs font-bold tracking-widest uppercase mb-8 border-dnv-neon/30 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
+                <span class="w-2 h-2 rounded-full bg-dnv-neon animate-pulse"></span> Agencia de Transformación Digital
+            </div>
+            <h1 class="text-5xl md:text-7xl font-display font-black text-white leading-tight mb-6 tracking-tight">
+                Recupera tu tiempo.<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-dnv-primary via-dnv-accent to-dnv-neon">
+                    Nosotros automatizamos tus ventas.
+                </span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-3xl mx-auto font-light leading-relaxed">
+                Delega las tareas repetitivas a la tecnología. Sincronizamos tu inventario, eliminamos los descuadres de caja y ponemos a un asistente virtual a responder y vender por ti en WhatsApp 24/7.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#laboratorio" class="btn-glow-primary px-8 py-4 bg-gray-900 text-white rounded-full font-bold text-lg flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-play"></i> Probar Simuladores
+                </a>
+                <a href="#planes" class="px-8 py-4 glass-panel text-white rounded-full font-bold text-lg hover:bg-white/10 transition flex items-center justify-center gap-2">
+                    Ver Precios Transparentes
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Core -->
+    <section id="servicios" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-4">Soluciones Operativas</h2>
+                <p class="text-gray-400">Tecnología diseñada para reducir tu carga de trabajo manual.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Servicio 1 -->
+                <div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 fade-in-up group border-t-2 border-t-dnv-primary/50">
+                    <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition group-hover:scale-110">
+                        <i class="ph-fill ph-whatsapp-logo text-3xl text-dnv-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Atención Inmediata (Chatbots)</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Adiós a responder lo mismo mil veces. Tu asistente virtual atiende al instante, cotiza productos, filtra curiosos y toma pedidos por WhatsApp mientras tú te enfocas en dirigir el negocio.</p>
+                </div>
+                <!-- Servicio 2 -->
+                <div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 fade-in-up group border-t-2 border-t-dnv-accent/50" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 rounded-xl bg-purple-500/10 flex items-center justify-center mb-6 group-hover:bg-purple-500/20 transition group-hover:scale-110">
+                        <i class="ph-fill ph-storefront text-3xl text-dnv-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Vendedores Digitales (Web)</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Plataformas B2B y tiendas online donde tus clientes se autogestionan. El sistema cobra por ti y te envía la orden de despacho lista. Facturación ininterrumpida 24/7.</p>
+                </div>
+                <!-- Servicio 3 -->
+                <div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 fade-in-up group border-t-2 border-t-dnv-neon/50" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-6 group-hover:bg-cyan-500/20 transition group-hover:scale-110">
+                        <i class="ph-fill ph-lock-key text-3xl text-dnv-neon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Control y Paz Mental (ERP)</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Sistematización de tu inventario, control exacto de la caja diaria y reportes financieros en tu celular. Cero descuadres, total transparencia estés donde estés.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Laboratorio Interactivo 2.0 (Centro de Experiencia) -->
+    <section id="laboratorio" class="py-24 bg-[#080808] border-y border-white/5 relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-dnv-primary to-transparent opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in-up">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dnv-primary/10 text-dnv-primary text-xs font-bold uppercase tracking-widest mb-4 border border-dnv-primary/20">Centro de Experiencia</div>
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-4">Prueba la tecnología en vivo</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Interactúa con los simuladores. Presiona los botones y descubre cómo nuestra arquitectura conecta cada parte de una empresa real.</p>
+            </div>
+
+            <!-- Navegación de Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 fade-in-up">
+                <button onclick="switchTab('sim-web', this)" class="tab-btn active px-6 py-3 rounded-full border border-gray-700 text-gray-300 font-semibold text-sm hover:border-dnv-primary transition flex items-center gap-2"><i class="ph-fill ph-shopping-cart text-lg"></i> 1. E-Commerce</button>
+                <button onclick="switchTab('sim-bot', this)" class="tab-btn px-6 py-3 rounded-full border border-gray-700 text-gray-300 font-semibold text-sm hover:border-dnv-primary transition flex items-center gap-2"><i class="ph-fill ph-whatsapp-logo text-lg"></i> 2. Chatbot Ventas</button>
+                <button onclick="switchTab('sim-erp', this)" class="tab-btn px-6 py-3 rounded-full border border-gray-700 text-gray-300 font-semibold text-sm hover:border-dnv-primary transition flex items-center gap-2"><i class="ph-fill ph-chart-polar text-lg"></i> 3. ERP Contabilidad</button>
+                <button onclick="switchTab('sim-agenda', this)" class="tab-btn px-6 py-3 rounded-full border border-gray-700 text-gray-300 font-semibold text-sm hover:border-dnv-primary transition flex items-center gap-2"><i class="ph-fill ph-calendar-check text-lg"></i> 4. Kanban Turnos</button>
+            </div>
+
+            <div class="max-w-5xl mx-auto bg-[#0a0a0a] border border-gray-800 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.5)] p-4 md:p-8 fade-in-up">
+                
+                <!-- SIMULADOR 1: TIENDA WEB -->
+                <div id="sim-web" class="sim-content active">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <h3 class="text-3xl font-display font-bold text-white mb-4">La vitrina que cobra sola.</h3>
+                            <p class="text-gray-400 text-sm mb-6 leading-relaxed">Tus clientes se autogestionan. Un catálogo donde pueden añadir productos, pagar online y generarte la orden sin que tus vendedores intervengan.</p>
+                            <ul class="space-y-3 mb-8 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-dnv-primary text-xl"></i> Pasarelas de pago (Wompi, MercadoPago).</li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-dnv-primary text-xl"></i> Stock enlazado a tu bodega física.</li>
+                            </ul>
+                            <button onclick="simularCompraWeb()" id="btn-comprar-web" class="w-full py-4 bg-dnv-primary text-white rounded-xl font-bold hover:bg-blue-600 transition shadow-[0_0_20px_rgba(59,130,246,0.3)] flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-mouse-left text-xl"></i> Simular Cliente Comprando
+                            </button>
+                        </div>
+                        <div class="bg-gray-900 rounded-2xl p-2 border border-gray-700 h-[380px] flex flex-col relative overflow-hidden">
+                            <!-- Browser Header -->
+                            <div class="bg-gray-800 p-2 rounded-t-xl flex justify-between items-center mb-3">
+                                <div class="flex gap-1.5"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div>
+                                <span class="text-[10px] text-gray-400 font-mono bg-black/50 px-3 py-1 rounded">www.tutienda.com</span>
+                                <div class="relative"><i class="ph-bold ph-shopping-cart text-white text-lg"></i><span id="cart-badge" class="absolute -top-2 -right-2 bg-red-500 text-[9px] font-bold text-white w-4 h-4 rounded-full flex items-center justify-center opacity-0 transition-opacity">0</span></div>
+                            </div>
+                            <!-- Product UI -->
+                            <div class="flex-1 bg-white rounded-b-xl flex flex-col p-5 relative">
+                                <div class="w-full h-36 bg-gray-100 rounded-xl flex items-center justify-center mb-4"><i class="ph-fill ph-sneaker text-6xl text-gray-300"></i></div>
+                                <div class="font-bold text-gray-900 text-lg">Tenis Urban Pro Max</div>
+                                <div class="text-dnv-primary font-black text-xl mb-1">$185.000</div>
+                                <div class="text-xs text-gray-500 mb-3">Stock en bodega: <span id="web-stock" class="font-bold text-gray-800 transition-colors">12</span> unidades</div>
+                                
+                                <!-- Loading overlay -->
+                                <div id="web-loader" class="absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+                                    <div class="w-8 h-8 border-4 border-gray-200 border-t-dnv-primary rounded-full animate-spin mb-3"></div>
+                                    <div class="text-xs font-bold text-gray-600">Procesando Tarjeta...</div>
+                                    <div class="w-32 h-1 bg-gray-200 rounded-full mt-2 overflow-hidden"><div class="h-full bg-dnv-primary animate-[pulse_1s_ease-in-out_infinite] w-full"></div></div>
+                                </div>
+
+                                <!-- Success overlay -->
+                                <div id="web-alerta" class="absolute inset-0 bg-green-500 flex flex-col items-center justify-center text-white opacity-0 pointer-events-none transition-opacity duration-300 rounded-b-xl">
+                                    <i class="ph-fill ph-check-circle text-5xl mb-2 animate-bounce"></i>
+                                    <div class="font-black text-xl">¡Pago Aprobado!</div>
+                                    <div class="text-sm font-medium mt-1">Orden #1024 generada</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 2: CHATBOT -->
+                <div id="sim-bot" class="sim-content">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                        <div class="order-2 md:order-1 flex justify-center">
+                            <div class="mockup-phone w-[280px] h-[480px] flex flex-col bg-[#0b141a]">
+                                <div class="bg-[#202c33] text-white py-3 px-4 flex items-center gap-3 shadow-md z-10 border-b border-gray-800">
+                                    <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-green-400 to-green-600 flex items-center justify-center shadow-lg"><i class="ph-bold ph-robot text-xl"></i></div>
+                                    <div><div class="font-bold text-sm">Bot Vendedor DNV</div><div class="text-[10px] text-green-400 font-medium">Verificado</div></div>
+                                </div>
+                                <div id="demo-chat-container" class="flex-1 p-4 flex flex-col overflow-y-auto bg-[url('https://i.pinimg.com/originals/8c/98/99/8c98994518b575bfd8c949e91d20548b.jpg')] bg-cover relative">
+                                    <div class="absolute inset-0 bg-[#0b141a]/95"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-1 md:order-2">
+                            <h3 class="text-3xl font-display font-bold text-white mb-4">Un vendedor que no duerme.</h3>
+                            <p class="text-gray-400 text-sm mb-6 leading-relaxed">El 60% de las ventas se pierden por no responder a tiempo. Tu bot atiende al instante, lee tu base de datos, manda links de pago y cierra cotizaciones 24/7.</p>
+                            <ul class="space-y-3 mb-8 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-green-500 text-xl"></i> Respuestas en 1 segundo.</li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-green-500 text-xl"></i> Filtra curiosos y agenda citas.</li>
+                            </ul>
+                            <button onclick="runChatbotDemo()" id="btn-run-chat" class="w-full py-4 bg-green-600 text-white rounded-xl font-bold hover:bg-green-500 transition shadow-[0_0_20px_rgba(22,163,74,0.4)] flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-chat-teardrop-dots text-xl"></i> Simular Conversación
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 3: ERP Y CONTABILIDAD -->
+                <div id="sim-erp" class="sim-content">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <h3 class="text-3xl font-display font-bold text-white mb-4">Cero Descuadres (ERP).</h3>
+                            <p class="text-gray-400 text-sm mb-6 leading-relaxed">Reemplaza los cuadernos. Un sistema que te dice exactamente cuánta plata entró, por qué método de pago, y permite hacer cierres de caja a un clic.</p>
+                            <button onclick="simularVentasERP()" id="btn-erp-ventas" class="w-full py-3 bg-gray-800 text-white rounded-xl font-bold hover:bg-gray-700 transition mb-3 flex items-center justify-center gap-2 border border-gray-600">
+                                <i class="ph-bold ph-coins"></i> 1. Simular Ventas del Día
+                            </button>
+                            <button onclick="simularCierreZ()" id="btn-erp-cierre" class="w-full py-3 bg-dnv-neon text-black rounded-xl font-black hover:bg-cyan-400 transition shadow-[0_0_20px_rgba(6,182,212,0.4)] flex items-center justify-center gap-2" disabled>
+                                <i class="ph-bold ph-receipt"></i> 2. Generar Corte de Caja (Z)
+                            </button>
+                        </div>
+                        
+                        <div class="bg-[#0f172a] rounded-2xl border border-gray-700 p-5 relative overflow-hidden h-[380px] flex flex-col shadow-inner">
+                            <div class="flex justify-between items-center mb-4 border-b border-gray-700 pb-3">
+                                <div class="font-bold text-gray-200 flex items-center gap-2"><i class="ph-fill ph-chart-line-up text-dnv-neon text-xl"></i> Balance en Vivo</div>
+                                <div id="erp-hora" class="text-xs font-mono text-dnv-neon bg-cyan-900/30 border border-cyan-800 px-2 py-1 rounded">10:00 AM</div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <div class="bg-gray-800/50 p-3 rounded-xl border border-gray-700" id="card-efectivo">
+                                    <div class="text-[10px] text-gray-400 uppercase font-bold mb-1">Caja Efectivo</div>
+                                    <div class="text-xl font-mono font-bold text-green-400" id="erp-efectivo">$0</div>
+                                </div>
+                                <div class="bg-gray-800/50 p-3 rounded-xl border border-gray-700" id="card-tarjeta">
+                                    <div class="text-[10px] text-gray-400 uppercase font-bold mb-1">Bancos/Tarjetas</div>
+                                    <div class="text-xl font-mono font-bold text-blue-400" id="erp-tarjeta">$0</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex-1 bg-gray-900 rounded-xl border border-gray-800 p-3 overflow-hidden flex flex-col">
+                                <div class="text-[10px] text-gray-500 font-bold mb-2">FEED DE TRANSACCIONES</div>
+                                <div id="erp-feed" class="flex-1 overflow-y-auto space-y-2">
+                                    <div class="text-center text-xs text-gray-600 mt-4 italic">Esperando apertura de caja...</div>
+                                </div>
+                            </div>
+
+                            <!-- Modal Recibo Z -->
+                            <div id="erp-modal-z" class="absolute inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-20">
+                                <div id="erp-ticket" class="receipt-paper p-6 w-64 transform translate-y-10 transition-transform duration-500 rounded-t-lg">
+                                    <div class="text-center mb-4 border-b-2 border-dashed border-gray-400 pb-2">
+                                        <div class="font-black text-xl tracking-widest">DNV POS</div>
+                                        <div class="text-[10px] font-bold mt-1">CIERRE DIARIO (Z)</div>
+                                        <div class="text-[9px] text-gray-600">Fecha: Hoy - 18:00 PM</div>
+                                    </div>
+                                    <div class="space-y-2 text-xs font-bold border-b-2 border-dashed border-gray-400 pb-3 mb-3">
+                                        <div class="flex justify-between"><span>Efectivo:</span><span id="z-efectivo">$0</span></div>
+                                        <div class="flex justify-between"><span>Tarjetas:</span><span id="z-tarjeta">$0</span></div>
+                                        <div class="flex justify-between text-sm pt-2"><span>TOTAL:</span><span id="z-total">$0</span></div>
+                                    </div>
+                                    <div class="text-center text-xs font-black">
+                                        <div class="bg-gray-200 py-1">DESCUADRE: $0.00</div>
+                                        <div class="mt-2 text-[9px] text-gray-500 font-normal">Auditoría automática OK</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 4: AGENDAMIENTO KANBAN -->
+                <div id="sim-agenda" class="sim-content">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                        <div class="order-2 md:order-1">
+                            <div class="bg-gray-900 rounded-2xl p-4 border border-gray-700 h-[380px] flex flex-col">
+                                <div class="text-sm font-bold text-white mb-4 border-b border-gray-800 pb-3 flex justify-between items-center">
+                                    <span>Tablero Operativo</span> <i class="ph-bold ph-kanban text-dnv-accent text-xl"></i>
+                                </div>
+                                <div class="flex-1 grid grid-cols-2 gap-3">
+                                    <!-- Columna 1 -->
+                                    <div class="bg-gray-800/80 rounded-xl p-2 flex flex-col">
+                                        <div class="text-[10px] text-gray-400 font-bold uppercase text-center mb-3">Por Atender</div>
+                                        <div id="kanban-col-1" class="space-y-3 flex-1 overflow-hidden relative">
+                                            <!-- Cards go here -->
+                                        </div>
+                                    </div>
+                                    <!-- Columna 2 -->
+                                    <div class="bg-gray-800/80 rounded-xl p-2 flex flex-col">
+                                        <div class="text-[10px] text-gray-400 font-bold uppercase text-center mb-3">En Proceso</div>
+                                        <div id="kanban-col-2" class="space-y-3 flex-1 overflow-hidden relative">
+                                            <!-- Cards go here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-1 md:order-2">
+                            <h3 class="text-3xl font-display font-bold text-white mb-4">Sistemas a Medida.</h3>
+                            <p class="text-gray-400 text-sm mb-6 leading-relaxed">¿Tienes un hotel, una clínica, un lavadero o prestas servicios? Te creamos tableros visuales para que tú y tus empleados sepan exactamente qué hacer y cuándo hacerlo.</p>
+                            <ul class="space-y-3 mb-8 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-dnv-accent text-xl"></i> Agendamiento Web enlazado.</li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-dnv-accent text-xl"></i> Control de procesos por operario.</li>
+                            </ul>
+                            <button onclick="simularKanban()" id="btn-kanban" class="w-full py-4 bg-dnv-accent text-white rounded-xl font-bold hover:bg-purple-500 transition shadow-[0_0_20px_rgba(139,92,246,0.4)] flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-calendar-plus text-xl"></i> Simular Nueva Reserva
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Precios Transparentes -->
+    <section id="planes" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-4">Inversión y Soluciones Escalonadas</h2>
+                <p class="text-gray-400">Elige el nivel de automatización que tu negocio necesita hoy.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                <!-- Plan 1 -->
+                <div class="glass-panel rounded-2xl p-6 border border-white/5 fade-in-up flex flex-col hover:border-dnv-primary/30 transition-colors">
+                    <div class="text-dnv-primary text-[10px] font-bold uppercase tracking-widest mb-2">Fase Inicial</div>
+                    <div class="text-white text-xl font-bold mb-2">Presencia Inteligente</div>
+                    <div class="text-gray-400 text-xs mb-6 h-12">Para negocios que necesitan existir en internet y dejar de responder preguntas básicas a mano.</div>
+                    <div class="text-3xl font-black text-white mb-6">$1.200.000 <span class="text-xs font-normal text-gray-500 block">Pago único (COP)</span></div>
+                    <ul class="space-y-3 text-xs text-gray-300 mb-8 flex-1">
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-dnv-primary mt-0.5 text-sm"></i> Diseño Landing Page Premium</li>
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-dnv-primary mt-0.5 text-sm"></i> Asistente WhatsApp (Filtro y FAQs)</li>
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-dnv-primary mt-0.5 text-sm"></i> Captación de Leads automatizada</li>
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-dnv-primary mt-0.5 text-sm"></i> Servidor y Dominio Oficial (Año 1)</li>
+                    </ul>
+                    <a href="https://wa.me/573132602527?text=Me%20interesa%20la%20solución%20de%20Presencia%20Inteligente" target="_blank" class="w-full py-2.5 bg-gray-800 text-white rounded-lg font-bold text-xs text-center hover:bg-gray-700 transition">Solicitar Solución</a>
+                </div>
+
+                <!-- Plan 2 (Destacado) -->
+                <div class="bg-gradient-to-b from-gray-900 to-[#0a0f1a] rounded-2xl p-6 border border-dnv-primary/50 shadow-[0_0_25px_rgba(59,130,246,0.15)] relative transform md:-translate-y-2 fade-in-up z-10 flex flex-col" style="transition-delay: 0.1s;">
+                    <div class="absolute top-0 inset-x-0 flex justify-center -translate-y-1/2">
+                        <span class="bg-dnv-primary text-white text-[9px] font-bold uppercase px-3 py-1 rounded-full tracking-widest">Retorno Rápido</span>
+                    </div>
+                    <div class="text-dnv-neon text-[10px] font-bold uppercase tracking-widest mb-2 mt-2">Expansión Digital</div>
+                    <div class="text-white text-xl font-bold mb-2">Tienda Autónoma 24/7</div>
+                    <div class="text-gray-400 text-xs mb-6 h-12">Convierte tu Instagram o local en una máquina de ventas que factura sin requerir tu tiempo.</div>
+                    <div class="text-3xl font-black text-white mb-6">$2.800.000 <span class="text-xs font-normal text-gray-500 block">Pago único (COP)</span></div>
+                    <ul class="space-y-3 text-xs text-gray-300 mb-8 flex-1">
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-dnv-neon mt-0.5 text-sm"></i> E-Commerce / Catálogo Completo</li>
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-dnv-neon mt-0.5 text-sm"></i> Pagos automáticos (Wompi, MercadoPago)</li>
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-dnv-neon mt-0.5 text-sm"></i> Chatbot Vendedor (Cotiza y envía links)</li>
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-dnv-neon mt-0.5 text-sm"></i> Panel base para subir tus productos</li>
+                    </ul>
+                    <a href="https://wa.me/573132602527?text=Me%20interesa%20la%20solución%20Tienda%20Autónoma%2024/7" target="_blank" class="w-full py-2.5 btn-glow-primary bg-dnv-primary text-white rounded-lg font-bold text-xs text-center transition">Solicitar Solución</a>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="glass-panel rounded-2xl p-6 border border-white/5 fade-in-up flex flex-col hover:border-green-500/30 transition-colors" style="transition-delay: 0.2s;">
+                    <div class="text-green-400 text-[10px] font-bold uppercase tracking-widest mb-2">Optimización Física</div>
+                    <div class="text-white text-xl font-bold mb-2">Control Operativo Local</div>
+                    <div class="text-gray-400 text-xs mb-6 h-12">Sistematiza el negocio físico. Reduce descuadres, controla a tus empleados y maneja el stock exacto.</div>
+                    <div class="text-3xl font-black text-white mb-6">$3.800.000 <span class="text-xs font-normal text-gray-500 block">Pago único (COP)</span></div>
+                    <ul class="space-y-3 text-xs text-gray-300 mb-8 flex-1">
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-green-400 mt-0.5 text-sm"></i> Software POS y Caja en la nube</li>
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-green-400 mt-0.5 text-sm"></i> Inventario estricto y alertas de escasez</li>
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-green-400 mt-0.5 text-sm"></i> Cierres de caja automáticos (Cero descuadres)</li>
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-green-400 mt-0.5 text-sm"></i> Perfiles para Vendedores y Administrador</li>
+                    </ul>
+                    <a href="https://wa.me/573132602527?text=Me%20interesa%20la%20solución%20de%20Control%20Operativo" target="_blank" class="w-full py-2.5 bg-gray-800 text-white rounded-lg font-bold text-xs text-center hover:bg-gray-700 transition">Solicitar Solución</a>
+                </div>
+
+                <!-- Plan 4 -->
+                <div class="glass-panel rounded-2xl p-6 border border-white/5 fade-in-up flex flex-col hover:border-dnv-accent/30 transition-colors" style="transition-delay: 0.3s;">
+                    <div class="text-dnv-accent text-[10px] font-bold uppercase tracking-widest mb-2">Consolidación Total</div>
+                    <div class="text-white text-xl font-bold mb-2">Ecosistema Empresarial</div>
+                    <div class="text-gray-400 text-xs mb-6 h-12">La solución definitiva para importadoras, sedes múltiples y franquicias que exigen control absoluto.</div>
+                    <div class="text-3xl font-black text-white mb-6">Desde $6.5M <span class="text-xs font-normal text-gray-500 block">A la medida (COP)</span></div>
+                    <ul class="space-y-3 text-xs text-gray-300 mb-8 flex-1">
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-dnv-accent mt-0.5 text-sm"></i> Arquitectura a Medida (Multi-Sucursal)</li>
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-dnv-accent mt-0.5 text-sm"></i> Portal Mayorista B2B + Control Seriales</li>
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-dnv-accent mt-0.5 text-sm"></i> Chatbot Dinámico con consulta a Base de Datos</li>
+                        <li class="flex items-start gap-2"><i class="ph-bold ph-check text-dnv-accent mt-0.5 text-sm"></i> Módulos especializados (Hotel, Lavadero, etc.)</li>
+                    </ul>
+                    <a href="https://wa.me/573132602527?text=Quiero%20cotizar%20un%20Ecosistema%20Empresarial%20a%20medida" target="_blank" class="w-full py-2.5 bg-gray-800 text-white rounded-lg font-bold text-xs text-center hover:bg-gray-700 transition">Agendar Consultoría</a>
+                </div>
+            </div>
+            
+            <div class="max-w-3xl mx-auto mt-12 bg-dnv-card/50 border border-gray-800 rounded-xl p-4 text-center">
+                <p class="text-xs text-gray-400">
+                    <strong class="text-gray-300">Claridad y Transparencia:</strong> Todos nuestros desarrollos incluyen la estructuración e importación de tu inventario inicial, así como capacitación total para tu equipo. Los valores indicados representan el costo de desarrollo (Pago Único). La infraestructura Cloud (Servidor) está <span class="text-dnv-neon font-bold">100% cubierta por DNV durante el primer año</span>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <footer class="bg-black border-t border-white/5 py-16">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-display font-bold text-white mb-6">¿Preparado para sistematizar tu éxito?</h2>
+            <p class="text-gray-400 mb-8">Escríbenos y hagamos un diagnóstico gratuito de los procesos que puedes automatizar hoy mismo.</p>
+            <a href="https://wa.me/573132602527?text=Hola,%20vengo%20de%20su%20portafolio%20y%20quiero%20transformar%20mi%20negocio" target="_blank" class="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-lg font-bold rounded-full hover:scale-105 transition-transform shadow-[0_0_20px_rgba(255,255,255,0.2)] gap-2">
+                <i class="ph-fill ph-whatsapp-logo text-2xl text-green-600"></i> Contactar vía WhatsApp
+            </a>
+            <div class="mt-16 flex justify-center items-center gap-2 text-gray-600">
+                <i class="ph-fill ph-code text-xl"></i>
+                <span class="font-bold">Soluciones Tecnológicas DNV &copy; 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Interactividad (Robustos) -->
+    <script>
+        // Animaciones Scroll (Observer)
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+        });
+
+        // Lógica de Tabs del Laboratorio
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.sim-content').forEach(content => content.classList.remove('active'));
+            
+            btnElement.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // --- SIMULADOR 1: TIENDA WEB ---
+        function simularCompraWeb() {
+            const btn = document.getElementById('btn-comprar-web');
+            const loader = document.getElementById('web-loader');
+            const alert = document.getElementById('web-alerta');
+            const badge = document.getElementById('cart-badge');
+            const stock = document.getElementById('web-stock');
+            
+            if(btn.disabled) return;
+            btn.disabled = true;
+            
+            // Inicia Loader
+            loader.classList.remove('opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                // Quita Loader, Muestra Éxito
+                loader.classList.add('opacity-0', 'pointer-events-none');
+                alert.classList.remove('opacity-0', 'pointer-events-none');
+                
+                // Actualiza UI
+                badge.innerText = "1";
+                badge.style.opacity = "1";
+                stock.innerText = "11";
+                stock.classList.add('text-red-500');
+                
+                setTimeout(() => {
+                    alert.classList.add('opacity-0', 'pointer-events-none');
+                    stock.classList.remove('text-red-500');
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="ph-bold ph-mouse-left text-xl"></i> Simular Otra Compra`;
+                }, 2500);
+            }, 2000);
+        }
+
+        // --- SIMULADOR 2: CHATBOT ---
+        let chatDemoStarted = false;
+        const createTyping = () => { const d = document.createElement('div'); d.className = 'chat-bubble chat-bot typing-indicator relative z-10'; d.innerHTML = '<span></span><span></span><span></span>'; return d; };
+        const addMsg = (container, text, isBot) => {
+            const d = document.createElement('div'); d.className = `chat-bubble relative z-10 ${isBot ? 'chat-bot' : 'chat-client'}`; d.innerHTML = text;
+            container.appendChild(d); setTimeout(() => d.classList.add('show-bubble'), 10); container.scrollTop = container.scrollHeight;
+        };
+
+        async function runChatbotDemo() {
+            if(chatDemoStarted) return;
+            chatDemoStarted = true;
+            const btn = document.getElementById('btn-run-chat');
+            btn.disabled = true; btn.innerText = "Simulación en curso...";
+            const cont = document.getElementById('demo-chat-container');
+            cont.innerHTML = '<div class="absolute inset-0 bg-[#0b141a]/95"></div>'; // reset
+            
+            addMsg(cont, "Hola, vi sus productos. ¿Tienen el Combo Emprendedor?", false);
+            await new Promise(r => setTimeout(r, 800));
+            
+            const typing1 = createTyping(); cont.appendChild(typing1); setTimeout(() => typing1.classList.add('show-bubble'), 10);
+            await new Promise(r => setTimeout(r, 1200));
+            cont.removeChild(typing1);
+            
+            addMsg(cont, "¡Hola! 👋 Soy el asistente. Sí, tenemos disponibilidad inmediata.<br><br>Precio: $120.000. ¿Link de pago?", true);
+            await new Promise(r => setTimeout(r, 1800));
+            addMsg(cont, "Sí, envíame el link.", false);
+            await new Promise(r => setTimeout(r, 600));
+            
+            const typing2 = createTyping(); cont.appendChild(typing2); setTimeout(() => typing2.classList.add('show-bubble'), 10);
+            await new Promise(r => setTimeout(r, 1000));
+            cont.removeChild(typing2);
+            
+            addMsg(cont, "🔗 Link de pago seguro: <span class='text-blue-200 underline font-bold'>pay.dnv/120k</span>", true);
+            
+            setTimeout(() => { chatDemoStarted = false; btn.disabled = false; btn.innerHTML = `<i class="ph-bold ph-arrows-clockwise text-xl"></i> Reiniciar Chat`; }, 2000);
+        }
+
+        // --- SIMULADOR 3: ERP Y CONTABILIDAD ---
+        let erpEfectivo = 0;
+        let erpTarjeta = 0;
+        let erpHora = 10;
+        
+        function updateErpMetric(elId, cardId, val) {
+            document.getElementById(elId).innerText = val;
+            const card = document.getElementById(cardId);
+            card.classList.remove('flash-update'); void card.offsetWidth; card.classList.add('flash-update');
+        }
+
+        async function simularVentasERP() {
+            const btnVentas = document.getElementById('btn-erp-ventas');
+            const btnCierre = document.getElementById('btn-erp-cierre');
+            const feed = document.getElementById('erp-feed');
+            
+            if(btnVentas.disabled) return;
+            btnVentas.disabled = true;
+            btnCierre.disabled = true;
+            feed.innerHTML = '';
+
+            const formatMoney = (amount) => "$" + amount.toLocaleString('es-CO');
+            
+            // Loop de ventas dinámicas (Efecto contador)
+            for(let i=1; i<=4; i++) {
+                let esEfectivo = Math.random() > 0.4;
+                let monto = Math.floor(Math.random() * 50000) + 15000;
+                
+                erpHora += 1;
+                document.getElementById('erp-hora').innerText = `${erpHora}:30 PM`;
+                
+                if(esEfectivo) {
+                    erpEfectivo += monto;
+                    updateErpMetric('erp-efectivo', 'card-efectivo', formatMoney(erpEfectivo));
+                } else {
+                    erpTarjeta += monto;
+                    updateErpMetric('erp-tarjeta', 'card-tarjeta', formatMoney(erpTarjeta));
+                }
+                
+                const log = document.createElement('div');
+                log.className = "flex justify-between items-center text-[11px] bg-gray-800 p-2 rounded border border-gray-700 fade-in-up visible";
+                log.innerHTML = `<span class="text-gray-300">Venta Mostrador #${100+i}</span><span class="${esEfectivo ? 'text-green-400' : 'text-blue-400'} font-bold">+${formatMoney(monto)}</span>`;
+                feed.prepend(log);
+                
+                await new Promise(r => setTimeout(r, 800));
+            }
+            
+            btnVentas.innerHTML = '<i class="ph-bold ph-check"></i> Ventas Registradas';
+            btnCierre.disabled = false;
+            btnCierre.classList.add('animate-pulse-fast');
+        }
+
+        function simularCierreZ() {
+            const modal = document.getElementById('erp-modal-z');
+            const ticket = document.getElementById('erp-ticket');
+            const btnCierre = document.getElementById('btn-erp-cierre');
+            const formatMoney = (amount) => "$" + amount.toLocaleString('es-CO');
+            
+            btnCierre.classList.remove('animate-pulse-fast');
+            
+            // Llenar datos de ticket
+            document.getElementById('z-efectivo').innerText = formatMoney(erpEfectivo);
+            document.getElementById('z-tarjeta').innerText = formatMoney(erpTarjeta);
+            document.getElementById('z-total').innerText = formatMoney(erpEfectivo + erpTarjeta);
+            
+            // Mostrar modal y deslizar ticket
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            ticket.classList.remove('translate-y-10');
+            ticket.classList.add('translate-y-0');
+            
+            setTimeout(() => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                ticket.classList.remove('translate-y-0');
+                ticket.classList.add('translate-y-10');
+                
+                // Reset
+                erpEfectivo = 0; erpTarjeta = 0; erpHora = 10;
+                document.getElementById('erp-efectivo').innerText = "$0";
+                document.getElementById('erp-tarjeta').innerText = "$0";
+                document.getElementById('erp-hora').innerText = "10:00 AM";
+                document.getElementById('btn-erp-ventas').disabled = false;
+                document.getElementById('btn-erp-ventas').innerHTML = `<i class="ph-bold ph-coins"></i> 1. Simular Ventas del Día`;
+                btnCierre.disabled = true;
+            }, 4000);
+        }
+
+        // --- SIMULADOR 4: KANBAN AGENDAMIENTO ---
+        let turnoId = 101;
+        function simularKanban() {
+            const btn = document.getElementById('btn-kanban');
+            const col1 = document.getElementById('kanban-col-1');
+            const col2 = document.getElementById('kanban-col-2');
+            
+            if(btn.disabled) return;
+            btn.disabled = true;
+            
+            // Crear tarjeta
+            const card = document.createElement('div');
+            card.className = "kanban-card kanban-enter bg-gray-700 p-2.5 rounded border-l-4 border-dnv-accent shadow-lg text-xs relative";
+            card.innerHTML = `
+                <div class="font-bold flex justify-between text-white mb-1"><span>Cliente #${turnoId}</span> <span class="bg-purple-500 text-white px-1.5 py-0.5 rounded text-[8px]">WEB</span></div>
+                <div class="text-gray-400">Servicio Programado</div>
+                <div class="mt-2 bg-gray-600 h-1 rounded-full overflow-hidden"><div class="h-full bg-dnv-accent w-0 transition-all duration-[2000ms] ease-linear" id="progress-${turnoId}"></div></div>
+            `;
+            
+            col1.prepend(card);
+            
+            // Limitar tarjetas visuales
+            if(col1.children.length > 3) col1.removeChild(col1.lastChild);
+            
+            // Animar movimiento automático
+            setTimeout(() => {
+                // Iniciar barra de progreso
+                document.getElementById(`progress-${turnoId}`).style.width = '100%';
+                
+                setTimeout(() => {
+                    // Mover de columna 1 a columna 2
+                    col1.removeChild(card);
+                    card.classList.remove('kanban-enter');
+                    card.classList.replace('border-dnv-accent', 'border-dnv-primary');
+                    card.querySelector('.bg-purple-500').classList.replace('bg-purple-500', 'bg-blue-500');
+                    card.querySelector('.bg-purple-500') ? card.querySelector('.bg-purple-500').innerText = 'OPERANDO' : null;
+                    card.querySelector('.bg-blue-500').innerText = 'OPERANDO';
+                    card.querySelector('.bg-dnv-accent').classList.replace('bg-dnv-accent', 'bg-dnv-primary');
+                    
+                    // Reset progreso visual en nueva columna para simular trabajo
+                    const prog = card.querySelector('.bg-dnv-primary.h-full');
+                    prog.style.transition = 'none';
+                    prog.style.width = '0%';
+                    
+                    col2.prepend(card);
+                    
+                    // Reactivar transicion y llenar a 50%
+                    setTimeout(() => {
+                        prog.style.transition = 'all 3s linear';
+                        prog.style.width = '50%';
+                    }, 50);
+
+                    if(col2.children.length > 3) col2.removeChild(col2.lastChild);
+                    
+                    turnoId++;
+                    btn.disabled = false;
+                }, 2000);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
